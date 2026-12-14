@@ -58,7 +58,7 @@ x-topo:
   requirements:
     - description: At least one remote processor is available
       expression: >-
-        facts["target.remoteproc"].exists(key, key.endsWith(".name"))
+        size(target.remoteproc) > 0
   args: &args
     PLATFORM:
       description: The platform to build for. Must be either `stm32mp257` or `imx93`.
