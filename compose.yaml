@@ -58,9 +58,9 @@ x-topo:
   features:
     - "remoteproc-runtime"
   requirements:
-    - description: At least one remote processor is available
+    - description: An m33 or imx-rproc remote processor is available
       expression: >-
-        size(target.remoteproc) > 0
+        target.remoteproc.exists(proc, proc.name in ["m33", "imx-rproc"])
   args: &args
     PLATFORM:
       description: The platform to build for. Must be either `stm32mp257` or `imx93`.
