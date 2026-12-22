@@ -55,12 +55,10 @@ x-topo:
     Lightbulb Moment deployed successfully.
     Open http://${TOPO_TARGET_HOSTNAME:-<target-hostname>}:${WEBAPP_PORT:-3000} in your browser.
     Toggle the physical switch to see the lightbulb state and its LLM-generated description.
-  features:
-    - "remoteproc-runtime"
   requirements:
     - description: An m33 or imx-rproc remote processor is available
       expression: >-
-        target.remoteproc.exists(proc, proc.name in ["m33", "imx-rproc"])
+        {{ target.remoteproc.exists(proc, proc.name in ["m33", "imx-rproc"]) }}
   args: &args
     PLATFORM:
       description: The platform to build for. Must be either `stm32mp257` or `imx93`.
