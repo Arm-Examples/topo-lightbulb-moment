@@ -61,8 +61,12 @@ x-topo:
         {{ target.remoteproc.exists(proc, proc.name in ["m33", "imx-rproc"]) }}
   args: &args
     PLATFORM:
-      description: The platform to build for. Must be either `stm32mp257` or `imx93`.
+      suggested: >-
+        {{ {"m33": "stm32mp257", "imx-rproc": "imx93"}[target.remoteproc.filter(proc, proc.name in ["m33", "imx-rproc"])[0].name] }}
+      description: The platform to build for. Must be either `stm32mp257` or `imx93`. The suggestion is deduced from the target's remoteproc name, and may not be what you want.
     REMOTEPROC:
+      suggested: >-
+        {{ target.remoteproc.filter(proc, proc.name in ["m33", "imx-rproc"])[0].name }}
       description: The remoteproc device to use. Must be `m33` if the stm32 board is used, or `imx-rproc` if the imx93 board is used.
     LLM_PROMPT_PRESET:
       description: |
