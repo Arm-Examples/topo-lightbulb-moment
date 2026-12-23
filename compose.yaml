@@ -57,7 +57,7 @@ x-topo:
     Toggle the physical switch to see the lightbulb state and its LLM-generated description.
   requirements:
     - description: An m33 or imx-rproc remote processor is available
-      expression: >-
+      condition: >-
         {{ target.remoteproc.exists(proc, proc.name in ["m33", "imx-rproc"]) }}
   args: &args
     PLATFORM:
